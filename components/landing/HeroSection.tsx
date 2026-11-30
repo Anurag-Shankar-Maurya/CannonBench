@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { motion, useScroll, useTransform } from 'motion/react';
 import {
   ArrowRight,
@@ -103,7 +104,16 @@ const PRESETS: ScenarioPreset[] = [
 ];
 
 export default function HeroSection() {
+  const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q')?.trim();
+    if (q) {
+      router.replace(`/app?q=${encodeURIComponent(q)}`);
+    }
+  }, [router]);
   const [activePreset, setActivePreset] = useState<ScenarioPreset>(PRESETS[0]);
   const [copied, setCopied] = useState(false);
   const [isSimulating, setIsSimulating] = useState(false);
@@ -155,11 +165,11 @@ export default function HeroSection() {
       className="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden bg-radiant-horizon border-b border-slate-200/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top Centered Announcement Pill with entrance animation */}
+        {/* Top Centered Announcement Pill */}
         <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          initial={false}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="flex justify-center mb-6"
         >
           <Link
@@ -176,9 +186,9 @@ export default function HeroSection() {
         {/* Monumental Hero Headline with Scroll Parallax */}
         <motion.div
           style={{ y: yHeadline }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          initial={false}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-4xl mx-auto"
         >
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.04]">
@@ -218,9 +228,9 @@ export default function HeroSection() {
 
         {/* Interactive Scenario Switcher Pills */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          initial={false}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="mt-12 lg:mt-16 max-w-5xl mx-auto"
         >
           <div className="flex items-center justify-center gap-2 overflow-x-auto pb-2 scrollbar-none">

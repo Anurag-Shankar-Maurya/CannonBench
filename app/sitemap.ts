@@ -1,12 +1,13 @@
 import type { MetadataRoute } from 'next';
+import { siteConfig } from '@/config/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://cannonbench.dev';
+  const baseUrl = siteConfig.url;
   const now = new Date();
 
   return [
     {
-      url: `${baseUrl}`,
+      url: baseUrl,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 1.0,

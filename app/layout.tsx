@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { siteConfig } from '@/config/site';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -9,35 +10,18 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://cannonbench.dev'),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: 'CannonBench — Autocannon HTTP Load Testing Workbench',
-    template: '%s | CannonBench',
+    default: `${siteConfig.name} — Autocannon HTTP Load Testing Workbench`,
+    template: `%s | ${siteConfig.name}`,
   },
-  description:
-    'Open-source HTTP/1.1 and HTTP/2 stress testing workbench powered by Autocannon. Real-time streaming socket telemetry, percentile distributions, automated SLO quality gates, and zero database footprint.',
-  keywords: [
-    'load testing',
-    'stress testing',
-    'autocannon',
-    'autocannon gui',
-    'api benchmark',
-    'http benchmarking',
-    'p99 latency',
-    'developer tools',
-    'k6 alternative',
-    'postman alternative',
-    'jmeter alternative',
-    'rest api load testing',
-    'http stress testing tool',
-    'real-time telemetry',
-    'slo quality gates',
-  ],
-  authors: [{ name: 'CannonBench Team' }],
-  creator: 'CannonBench',
-  publisher: 'CannonBench',
+  description: siteConfig.description,
+  keywords: [...siteConfig.keywords],
+  authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
+  creator: siteConfig.author.name,
+  publisher: siteConfig.name,
   category: 'Developer Tools',
-  applicationName: 'CannonBench',
+  applicationName: siteConfig.name,
   generator: 'Next.js',
   referrer: 'origin-when-cross-origin',
   robots: {
@@ -52,30 +36,30 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://cannonbench.dev',
+    canonical: '/',
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://cannonbench.dev',
-    siteName: 'CannonBench',
-    title: 'CannonBench — Autocannon HTTP Load Testing Workbench',
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — Autocannon HTTP Load Testing Workbench`,
     description:
       'Autocannon raw socket performance meets real-time streaming telemetry, binned percentile histograms, and automated SLO gates. Zero database footprint.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CannonBench — Autocannon HTTP Load Testing Workbench',
+    title: `${siteConfig.name} — Autocannon HTTP Load Testing Workbench`,
     description:
       'Autocannon raw socket performance meets real-time streaming telemetry, binned percentile histograms, and automated SLO gates.',
-    creator: '@cannonbench',
+    creator: siteConfig.twitterHandle,
   },
   other: {
     'page-type': 'software',
     'site-kind': 'software',
     'geo.region': 'US',
     'geo.placename': 'Global Edge',
-    'rating': 'general',
+    rating: 'general',
   },
 };
 
@@ -83,8 +67,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-type="software" className="scroll-smooth light">
       <head>
-        <meta name="page-type" content="software" />
-        <meta name="site-kind" content="software" />
+        <link
+          rel="search"
+          type="application/opensearchdescription+xml"
+          title={siteConfig.name}
+          href="/opensearch.xml"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

@@ -1,7 +1,5 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
-
 export const alt = 'CannonBench — The Modern HTTP Load & Stress Testing Workbench';
 export const size = {
   width: 1200,
@@ -30,21 +28,23 @@ export default async function Image() {
       >
         {/* Top Brand Bar */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div
-            style={{
-              width: '48px',
-              height: '48px',
-              borderRadius: '14px',
-              backgroundColor: '#4F46E5',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '24px',
-              boxShadow: '0 4px 20px rgba(79, 70, 229, 0.4)',
-            }}
-          >
-            ⚡
-          </div>
+            <div
+              style={{
+                width: '48px',
+                height: '48px',
+                borderRadius: '14px',
+                backgroundColor: '#4F46E5',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '20px',
+                fontWeight: 900,
+                color: '#FFFFFF',
+                boxShadow: '0 4px 20px rgba(79, 70, 229, 0.4)',
+              }}
+            >
+              CB
+            </div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <span style={{ fontSize: '28px', fontWeight: 800, letterSpacing: '-0.03em', color: '#FFFFFF' }}>
               CannonBench
@@ -119,7 +119,7 @@ export default async function Image() {
               border: '1px solid rgba(51, 65, 85, 0.8)',
             }}
           >
-            <span style={{ color: '#818CF8', fontSize: '18px' }}>⚡</span>
+            <span style={{ color: '#818CF8', fontSize: '16px', fontWeight: 800 }}>+</span>
             <span style={{ fontSize: '16px', fontWeight: 700, color: '#E2E8F0' }}>Dual Socket Engines</span>
           </div>
 
@@ -134,7 +134,7 @@ export default async function Image() {
               border: '1px solid rgba(51, 65, 85, 0.8)',
             }}
           >
-            <span style={{ color: '#38BDF8', fontSize: '18px' }}>🛡️</span>
+            <span style={{ color: '#38BDF8', fontSize: '16px', fontWeight: 800 }}>+</span>
             <span style={{ fontSize: '16px', fontWeight: 700, color: '#E2E8F0' }}>Zero Database Storage</span>
           </div>
 
@@ -149,7 +149,7 @@ export default async function Image() {
               border: '1px solid rgba(51, 65, 85, 0.8)',
             }}
           >
-            <span style={{ color: '#FCD34D', fontSize: '18px' }}>★</span>
+            <span style={{ color: '#FCD34D', fontSize: '16px', fontWeight: 800 }}>+</span>
             <span style={{ fontSize: '16px', fontWeight: 700, color: '#E2E8F0' }}>100% MIT Open Source</span>
           </div>
         </div>

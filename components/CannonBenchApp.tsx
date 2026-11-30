@@ -62,7 +62,48 @@ export default function CannonBenchApp() {
       if (!active) return;
       const currentOrigin = window.location.origin;
       setOrigin(currentOrigin);
+
+      const params = new URLSearchParams(window.location.search);
+      const queryParam = params.get('q')?.trim();
+
       setConfig((prev) => {
+        if (queryParam) {
+          if (isCurlCommand(queryParam)) {
+            const parsed = parseCurlCommand(queryParam);
+            if (parsed) {
+              return {
+                ...prev,
+                url: parsed.url,
+                method: parsed.method,
+                headers: parsed.headers,
+                body: parsed.body,
+                bodyMode: parsed.bodyMode,
+                contentType: parsed.contentType,
+                title: 'Imported cURL Benchmark',
+              };
+            }
+          }
+          if (/^https?:\/\//i.test(queryParam)) {
+            return {
+              ...prev,
+              url: queryParam,
+              title: `Benchmark: ${queryParam}`,
+            };
+          }
+          const matchedPreset = getBuiltInPresets(currentOrigin).find(
+            (p) =>
+              p.id.toLowerCase() === queryParam.toLowerCase() ||
+              p.name.toLowerCase().includes(queryParam.toLowerCase())
+          );
+          if (matchedPreset) {
+            return matchedPreset.config;
+          }
+          return {
+            ...prev,
+            title: queryParam,
+          };
+        }
+
         if (prev.url.startsWith('http://localhost:3000/api/sandbox/target')) {
           return {
             ...prev,
